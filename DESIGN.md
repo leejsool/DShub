@@ -101,10 +101,6 @@ components:
     rounded: "{rounded.key}"
     padding: "7px 14px"
     height: "50px"
-  download-ghost:
-    textColor: "#a6d7ee"
-    rounded: "{rounded.key}"
-    padding: "7px 14px"
   price-strip:
     backgroundColor: "{colors.price-yellow}"
     textColor: "{colors.label-ink}"
@@ -203,10 +199,11 @@ Each app carries its own package color and ink in `apps.js` (`color`, `ink`). Th
 **Character:** Do Hyeon is a condensed, rounded Korean display face that looks printed on snack packaging and vending-machine signs. Pretendard carries everything that needs to be read or compared, including all version numbers and dates.
 
 ### Hierarchy
-- **Display** (Do Hyeon 400, `clamp(32px, 4vw, 44px)`, 1.05): section heads (업데이트 기록, 앱 설명서, 설치가 안 될 때), the ad-screen app name, and the marquee title (`clamp(30px, 3.4vw, 38px)`, 1).
+- **Display** (Do Hyeon 400, `clamp(32px, 4vw, 44px)`, 1.05): section heads (업데이트 기록, 앱 설명서, 설치가 안 될 때) and the marquee title (`clamp(30px, 3.4vw, 38px)`, 1). The ad-screen app name runs smaller (`clamp(26px, 2.4vw, 32px)`, sky-tinted) so the tagline under it leads.
 - **Headline** (Do Hyeon 400, `clamp(32px, 3.6vw, 42px)`, 1.05): app name on each package back.
 - **Title** (Do Hyeon 400, 24px, 1.15): package-back column heads (이런 앱이에요, 설치 방법, 처음 쓰는 법). Also the tray app name (26px), FAQ questions (20px), slot names on the price strip (20px, 18px on phone), and slot codes (16px).
-- **Body** (Pretendard 400, 16px, 1.6): running text. Section intros run at 17px with a 62ch cap; ad-screen bullets at 15px with a 68ch cap.
+- **Tagline** (Pretendard 750, `clamp(21px, 2.1vw, 28px)`, 1.32, white, balanced): what the app is, on the ad screen. It is the largest text on the screen.
+- **Body** (Pretendard 400, 16px, 1.6): running text. Section intros run at 17px with a 62ch cap; ad-screen update bullets at 14px with a 72ch cap. Korean text breaks at word boundaries (`word-break: keep-all`).
 - **Label** (Pretendard 650, 15px, 1.2): keys, download-button titles (750), group labels (14px).
 - **Figure** (Pretendard 600-750, 13-20px, tabular numerals): every version, date and count. Versions next to a Do Hyeon name switch back to Pretendard 700.
 
@@ -225,7 +222,7 @@ The page is the machine followed by paper bands. The machine reaches both screen
 
 **760px and below.** The playlist moves under the news as a horizontal scrolling row. Each keypad group (분류, 기기) becomes one horizontally scrolling row with its label inline, so the cabinet starts in the first viewport. Log rows go to two columns and the FAQ to one.
 
-**600px and below (phone).** Slots go to two columns, with smaller bays (124px) and packages (102px). The price strip drops its separate version column and shows the version in the meta line. The maker plate is hidden. The ad screen shows only the first two bullets. After a pick, the tray sticks to the bottom of the screen while the machine is in view, collapsed to package, name and main download, with a "다른 파일 N" key to expand it. Package backs go to one column, and download buttons stack full width.
+**600px and below (phone).** Slots go to two columns, with smaller bays (124px) and packages (102px). The price strip drops its separate version column and shows the version in the meta line. The maker plate is hidden. The ad screen keeps the tagline and the update title and drops the update bullets. After a pick, the tray sticks to the bottom of the screen while the machine is in view, collapsed to package, name and main download, with a "다른 파일 N" key to expand it. Package backs go to one column, and download buttons stack full width.
 
 **Rhythm.** Gaps step 8 / 10 / 14 / 16 / 22px. Package backs are 44px apart.
 
@@ -241,6 +238,14 @@ Depth is physical. Openings in the machine are inset (screen, cabinet, tray get 
 - **Sticker** (`0 3px 8px rgba(0,0,0,.35)`).
 - **Package back** (`0 0 0 1px var(--line), 0 10px 28px rgba(10,30,45,.07)`).
 
+### Mouse response
+With a mouse (`hover: hover` and `pointer: fine`) the machine answers the cursor; touch screens get none of this.
+- **Pointer light:** a 90px soft spot follows the cursor across keys, download buttons, playlist rows and sign links: sky on white keycaps, white on yellow, faint white on dark keys.
+- **Lift:** keys and download buttons rise 2px with a deeper shadow (`0 7px 14px rgba(0,0,0,.28)`), and sink 1px when pressed. Playlist rows slide 3px right. The download icon bobs down once, suggesting the drop.
+- **Turn toward the cursor:** packages in a slot or a package-back window lift and turn toward the mouse (up to 12deg around Y, 5deg around X, 520-640px perspective). An unlit package brightens while hovered; the 신상 sticker tips -4deg.
+- **Glass:** a faint sky glare follows the cursor on the ad screen, and the cabinet's diagonal glint slides against the mouse (.7s ease-out).
+- **Reduced motion:** no turning, no glint slide, no icon bob, no transitions.
+
 ### Named Rules
 **The Recessed Machine Rule.** The machine's openings are inset, never lifted. A new machine part is either a recess (dark, inner shadow) or a fitting (light, small drop shadow and an inner highlight).
 
@@ -250,8 +255,8 @@ Rounded rectangles, sized by part: 5px tags and slot codes, 7px maker plate, 10p
 
 Signature forms:
 - **Spiral coil**: two SVG ellipse-arc strokes (back at 42% opacity, front over the package) in `#b9c7d2`, 2.6px.
-- **Crimped bag**: 120x162 SVG with zigzag crimps top and bottom, ribbed seal bands, a side-to-side shine, a white circle holding the app icon, and the name in Do Hyeon. Used for apps you install.
-- **Can**: 120x162 SVG cylinder with a lid, pull tab, white icon tile, and school-color bands. Used for web apps. The dsrock can carries the orange/sky/yellow emblem stripes.
+- **Crimped bag**: 120x162 SVG pillow pack. The film body bulges at the sides and pinches into two flat seals with zigzag edges and embossed serrations; fold creases run from the seals into the body. Light comes from the upper left: a cylindrical shade with a dark right edge and reflected rim, dark pinch shadows at top and bottom, a soft gloss band and a sharp highlight on the left. A white badge with a ring in the app color holds the icon, the name sits on a ribbon in the app ink (text in the app color, folded tails), and a small three-stripe mark sits top right. A thin dark outline keeps the silhouette on any background. Used for apps you install.
+- **Can**: 120x162 SVG drink can with an aluminium neck and base (brushed metal gradient, necking ridges), a lid with rim, recess, score line and pull tab with rivet, and a printed sleeve in the app color whose edges curve with the cylinder. The sleeve carries a white icon tile with a soft shadow, the name, curved school-color bands, a few condensation drops, and a crisp specular line. Used for web apps. The dsrock can carries the orange/sky/yellow emblem stripes.
 - **Package-back crimp**: an 8px zigzag edge (14px teeth, `conic-gradient`) in the app color on top of each package back.
 - **Three-stripe mark**: orange 34px, sky 27px and yellow 20px bars, 6px tall, as the hub's emblem on the sign and in the footer.
 - **신상 sticker**: a 48px orange circle rotated -12deg in the top-left of the newest bay.
@@ -271,7 +276,6 @@ Chunky physical buttons.
 - **Shape:** 10px corners, at least 50px tall, device icon (20px) + title (750 15px) + size and note line (550 13px).
 - **Main:** the first file for the visitor's device is price-yellow. If the device is detected, the button gets a small blue "이 기기" tag.
 - **Default:** keycap white with a 3px keycap bottom edge. Hover brightens 5%, and the button sinks 1px when pressed.
-- **Ghost:** source-code zips only. Transparent with a 1px sky inner line.
 
 ### Cabinet Slot
 The signature product slot, rendered as one button.
@@ -280,13 +284,13 @@ The signature product slot, rendered as one button.
 - **Slot code:** a dark chip with yellow Do Hyeon letters. It turns orange when that slot is selected. Codes run A1-A3, B1-B3 in date order, newest first.
 
 ### Ad Screen
-A dark glass display inside a bezel. Left: 74px app icon, app name (Do Hyeon) with a sky-tinted version, a lead line, three or four sky-square bullets, then a yellow "이 앱 받기" (or "바로 열기" for web apps) key and a dark "설명서 보기" key. Right: a playlist of every app by date. The selected row gets a 20% sky fill and a sky inner line.
+A dark glass display inside a bezel. What the app is comes first, what changed second. Left: an 84px app icon beside the app name (Do Hyeon, sky-tinted, with the version and the "새 앱" tag) and the tagline in large white type. Under a faint rule, a smaller update block: a sky date chip ("12.10 업데이트") with the update title, then three or four small sky-square bullets. Then a yellow "이 앱 받기" (or "바로 열기" for web apps) key and a dark "설명서 보기" key. Right: a playlist of every app by date. The selected row gets a 20% sky fill and a sky inner line.
 
 ### Maker Plate
 A brushed-metal nameplate ("DS 매점", Do Hyeon, 0.08em tracking) with two screw heads, heading the keypad column. Hidden on phones.
 
 ### Pickup Tray
-A tray-black recess with a smoked flap along its top edge (14px translucent sky gradient with a lighter lip). It holds the selected package (72px), the name in Do Hyeon with the version, a one-line tagline, the download buttons in device order (source last), and a "설치·사용 설명 보기" link. If no file matches the device filter, a coral message and a "모든 기기 보기" key take its place.
+A tray-black recess with a smoked flap along its top edge (14px translucent sky gradient with a lighter lip). It holds the selected package (72px), the name in Do Hyeon with the version, the tagline (15px), the download buttons with this device's files first, and a "설치·사용 설명 보기" link. If no file matches the device filter, a coral message and a "모든 기기 보기" key take its place.
 
 ### Drop Animation
 When a slot is pressed, a clone of its package rises 10px and then falls into the tray (Web Animations API, 560ms, `cubic-bezier(.5,0,.86,.45)`), scaling to the tray size and turning 9deg. The tray package then settles with a small bounce (260ms, `cubic-bezier(.2,.8,.2,1)`). Under `prefers-reduced-motion: reduce` the drop is skipped, all CSS transitions are off, and smooth scrolling is off.
@@ -296,7 +300,8 @@ A full-width ordered list under a 2px ink rule. Each row is a four-column grid (
 
 ### Package Back
 One article per app, in the app's own color.
-- **Header:** app color background with app ink, a zigzag crimp on top, the package (128px), the name (headline), the tagline, and download buttons aligned right.
+- **Header:** app color background with app ink, a zigzag crimp on top, a display window holding the package (176x188, package 166px; 116x128 on phones), the name (headline), the tagline, and download buttons aligned right.
+- **Display window:** a recessed rounded box in the package's own hue at the opposite lightness, so the package never sits on its own color: light packages (relative luminance above 0.3) get a dark window (24% app color into `#0a1620`) with a warm lamp glow; dark packages get a pale window (13% app color into white) with a white glow. A 20px shelf runs along the bottom.
 - **Body:** three columns. The first has the intro, square-bulleted features and the **앱 정보** table. The second has install steps, and the third has first-use steps plus muted dash-bulleted notes.
 - **앱 정보 table:** a nutrition-facts box with a 2px ink frame, a 19px weight-850 title over a 7px ink bar, and 1px ink rules between rows. Keys go left, values right.
 - **Ramen steps:** numbered 30px circles in the app color with the number in Do Hyeon and a darker 2px inner ring.

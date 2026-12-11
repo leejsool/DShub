@@ -34,8 +34,7 @@ window.HUB = {
       downloads: [
         { dev: "windows", label: "Windows 설치 파일", size: "61MB", note: "Windows 10·11 64비트", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.4/DSmuse-1.1.4-windows-setup.exe" },
         { dev: "android", label: "Android용 APK", size: "94MB", note: "대부분의 휴대폰·태블릿", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.4/DSmuse-1.1.4-android-arm64.apk" },
-        { dev: "android", label: "Android 32비트용 APK", size: "81MB", note: "오래된 기기", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.4/DSmuse-1.1.4-android-arm.apk" },
-        { dev: "src", label: "소스 코드", size: "5.7MB", note: "AGPL-3.0", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.4/DSmuse-1.1.4-source.zip" }
+        { dev: "android", label: "Android 32비트용 APK", size: "81MB", note: "오래된 기기", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.4/DSmuse-1.1.4-android-arm.apk" }
       ],
       releases: "https://github.com/leejsool/DSmuse-releases/releases",
       install: [
@@ -58,7 +57,6 @@ window.HUB = {
       ],
       notes: [
         "비상업 용도로만 쓰세요. 음원 분리 모델(CC BY-NC 4.0)과 악보 읽기 모델은 상업적으로 쓸 수 없어요.",
-        "앱은 AGPL-3.0으로 공개해요. 버전마다 소스 코드 zip을 함께 올려요.",
         "새 버전은 앱이 알려 줘요. 설정 → 업데이트 확인으로 직접 확인해도 되고, 프로젝트와 설정은 그대로 남아요."
       ],
       info: [["버전", "1.1.4"], ["업데이트", "2026.12.10"], ["기기", "Windows 10·11, Android"], ["파일 크기", "61MB, APK 94MB"], ["이용 조건", "비상업 용도"]],
