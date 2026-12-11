@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS 앱 허브</title>
+<meta name="claude:search" content="A download hub for a school's self-made apps, drawn as a blue snack vending machine. Visitors read the latest update on the machine's screen, filter by category or device on its keypad, pick an app slot and get the right download buttons in the pickup tray. Below are an update log and per-app guides styled like snack package backs with install and first-use steps. Also: app store, download page, software catalog.">
+<meta name="description" content="거창대성고에서 만든 앱(DSnote, YTDL, DSmuse, TabGame, 대성모여락, dsdorm)을 고르고 받는 곳. 최신 업데이트, 다운로드, 설치와 사용 도움말.">
+<link rel="icon" href="assets/icons/dsrock.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a131a);--ink:light-dark(#14212b,#e4ecf2);--muted:light-dark(#4a5c69,#9db0bd);--line:light-dark(#d3dde5,#243440);--panel:light-dark(#ffffff,#101c25);--soft:light-dark(#eef5fa,#15242f);--focus:light-dark(#0b5a87,#f5c400);--blue:#0f74ad;--blue-d:#0b5a87;--yel:#f5c400;--org:#f26a2e;--sky:#36b3e6;--cab:#0d1b26}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;scrollbar-color:var(--blue) transparent}
+::selection{background:var(--yel);color:#1d2730}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.machine :focus-visible{outline-color:var(--yel)}
+.ic{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dh{font-family:"Do Hyeon","Pretendard Variable",sans-serif;font-weight:400}
+
+/* machine */
+.machine{background:linear-gradient(90deg,#0b629a,#0f74ad 22%,#1381bf 50%,#0f74ad 78%,#0b629a);color:#fff;padding:14px max(3vw,12px) 30px}
+.sign{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;background:radial-gradient(120% 170% at 50% 0%,#ffffff,#eef7fc 55%,#d9ecf7);color:#0b4f78;border:5px solid #0a4f78;border-bottom:0;border-radius:20px 20px 0 0;padding:12px 18px 12px 20px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.mark{display:grid;gap:4px}
+.mark i{display:block;height:6px;border-radius:3px}
+.mark i:nth-child(1){width:34px;background:var(--org)}.mark i:nth-child(2){width:27px;background:var(--sky)}.mark i:nth-child(3){width:20px;background:var(--yel)}
+.sign h1{margin:0;font-size:clamp(30px,3.4vw,38px);line-height:1;letter-spacing:-.01em}
+.sign>div{flex:1 1 14em}
+.sign p{margin:2px 0 0;color:#3b6884;font-size:14px}
+.sign nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:2px}
+.sign nav a{color:#0b4f78;font-weight:650;font-size:14px;padding:10px 11px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.sign nav a:hover{background:#e2f1fa}
+.face{max-width:1240px;margin:0 auto;border-top:6px solid #083f61;border-radius:0 0 22px 22px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"screen panel" "cab tray";gap:16px;padding:16px;background:rgba(0,20,40,.12);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 0 rgba(0,0,0,.18)}
+
+/* ad screen */
+.screen{grid-area:screen;background:#05111a;border-radius:16px;padding:9px;box-shadow:inset 0 0 0 2px #0a2535,0 6px 16px rgba(0,0,0,.28)}
+.glass{display:grid;grid-template-columns:minmax(0,1fr) 216px;border-radius:10px;background:linear-gradient(155deg,#123447,#0a1b26 58%);overflow:hidden;height:100%}
+.now{padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 18px}
+.now .ai{width:74px;height:74px;border-radius:18px}
+.now h3{margin:0;font-size:clamp(32px,3.4vw,44px);line-height:1.05;color:#fff}
+.now h3 .v{font:700 20px/1 "Pretendard Variable",Pretendard,sans-serif;color:#9fd8f2;font-variant-numeric:tabular-nums;margin-left:4px}
+.now .lead{margin:6px 0 0;color:#cbe9f7;font-size:18px;font-weight:600}
+.newtag{display:inline-block;background:var(--org);color:#fff;font-size:13px;font-weight:700;border-radius:5px;padding:1px 7px;margin-right:6px;vertical-align:2px;font-style:normal;line-height:1.5}
+.now ul{grid-column:1/-1;margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;max-width:68ch}
+.now li{position:relative;padding-left:16px;color:#dceaf3;font-size:15px;line-height:1.5}
+.now li::before{content:"";position:absolute;left:1px;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--sky)}
+.acts{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.playlist{background:rgba(255,255,255,.035);border-left:1px solid rgba(255,255,255,.08);padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.playlist h3{margin:4px 10px 6px;font-size:13px;font-weight:650;color:#8cc3dd}
+.playlist button{background:none;border:0;color:#cfe2ee;font:inherit;text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 8px;align-items:baseline}
+.playlist button:hover{background:rgba(255,255,255,.06)}
+.playlist button[aria-pressed=true]{background:rgba(54,179,230,.2);color:#fff;box-shadow:inset 0 0 0 1px rgba(54,179,230,.45)}
+.playlist .d{font-size:13px;color:#8cc3dd;font-variant-numeric:tabular-nums;white-space:nowrap}
+.playlist .n{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* keys */
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:#f4f8fb;color:#0b4f78;font:650 15px/1.2 "Pretendard Variable",Pretendard,sans-serif;text-decoration:none;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(8,63,96,.32),0 2px 5px rgba(0,0,0,.22);transition:transform .12s,background-color .12s}
+.key:hover{background:#fff}
+.key:active,.key[aria-pressed=true]{transform:translateY(1px);box-shadow:inset 0 -1px 0 rgba(8,63,96,.3),0 1px 2px rgba(0,0,0,.2)}
+.key[aria-pressed=true],.key.yel{background:var(--yel);color:#1d2730}
+.key .c{font-size:13px;font-weight:600;color:inherit;opacity:.75}
+.key.dark{background:rgba(255,255,255,.1);color:#e4f3fb;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+
+/* panel */
+.panel{grid-area:panel;background:linear-gradient(180deg,#0d6aa2,#0b5d8d);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.2)}
+.kg h3{margin:0 0 8px;font-size:14px;font-weight:650;color:#d6edf9}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.keys .wide{grid-column:1/-1}
+
+.plate{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;border-radius:7px;background:linear-gradient(180deg,#eef3f7,#b9c7d2);color:#0b3f60;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.25)}
+.plate b{font-size:18px;line-height:1;letter-spacing:.08em}
+.plate i{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7f909d 75%);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+
+/* cabinet */
+.cab{grid-area:cab;background:#081620;border-radius:16px;padding:12px;position:relative;box-shadow:inset 0 0 0 2px #04101a,inset 0 10px 20px rgba(0,0,0,.5)}
+.cab::after{content:"";position:absolute;inset:12px;border-radius:10px;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.07) 0 16%,transparent 16% 38%,rgba(255,255,255,.04) 38% 43%,transparent 43%)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:grid;border-radius:10px}
+.bay{position:relative;height:138px;border-radius:10px 10px 0 0;background:radial-gradient(90% 70% at 50% 0%,rgba(190,225,245,.09),transparent 70%),var(--cab);display:grid;place-items:end center;overflow:hidden;transition:background-color .2s}
+.slot.lit .bay{background:radial-gradient(95% 80% at 50% 0%,rgba(255,244,210,.36),rgba(255,244,210,.05) 72%),#14293a}
+.bay .pk{position:relative;z-index:1;height:116px;width:auto;margin-bottom:6px;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s,filter .2s}
+.slot:not(.lit) .bay .pk{filter:brightness(.8) saturate(.9)}
+.slot[aria-pressed=true] .bay .pk{transform:translateY(-6px)}
+.slot:hover .bay .pk{transform:translateY(-4px)}
+.slot.out .bay .pk{opacity:.22;filter:grayscale(1)}
+.coil{position:absolute;left:50%;width:124px;transform:translateX(-50%);bottom:1px;height:44px;overflow:visible;fill:none;stroke:#b9c7d2;stroke-width:2.6;stroke-linecap:round}
+.coil path{vector-effect:non-scaling-stroke}
+.coil.b{opacity:.42;z-index:0}
+.coil.f{z-index:2}
+.sticker{position:absolute;top:9px;left:9px;z-index:3;width:48px;height:48px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font-size:17px;transform:rotate(-12deg);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.lamp{display:none;position:absolute;top:10px;right:10px;z-index:3;font-size:13px;font-weight:700;background:#2a0b0b;color:#ff9d8c;padding:1px 8px;border-radius:5px}
+.slot.out .lamp{display:block}
+.strip{background:var(--yel);color:#1d2730;border-radius:0 0 10px 10px;padding:7px 10px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.code{font-size:16px;line-height:1;background:#1d2730;color:var(--yel);border-radius:5px;padding:4px 6px}
+.slot[aria-pressed=true] .code{background:var(--org);color:#fff}
+.nm{font-size:20px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver{font-weight:750;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meta{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#3d3300;font-variant-numeric:tabular-nums}
+.devs{margin-left:auto;display:flex;gap:5px}
+.mver{display:none;font-weight:750}
+.devs .ic{width:17px;height:17px}
+
+/* tray */
+.tray{grid-area:tray;background:#040c12;border-radius:14px;padding:22px 16px 16px;position:relative;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 12px 20px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.14)}
+.tray::before{content:"";position:absolute;left:12px;right:12px;top:0;height:14px;border-radius:0 0 9px 9px;background:linear-gradient(rgba(160,200,225,.3),rgba(160,200,225,.1));border-bottom:2px solid rgba(190,222,240,.42);box-shadow:inset 0 3px 4px rgba(0,0,0,.35)}
+.tray .tg{display:none}
+.got{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.got .pk{height:72px;width:auto}
+.got h3{margin:0;font-size:26px;line-height:1.1;color:#fff}
+.got h3 small{font:700 15px "Pretendard Variable",Pretendard,sans-serif;color:#9fd3ee;margin-left:4px;font-variant-numeric:tabular-nums}
+.got p{margin:3px 0 0;color:#b9d3e2;font-size:14px;line-height:1.45}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dlb{display:flex;align-items:center;gap:11px;min-height:50px;padding:7px 14px;border-radius:10px;background:#f4f8fb;color:#0b3f60;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(8,63,96,.3);transition:transform .12s,filter .12s}
+.dlb:hover{filter:brightness(1.05)}
+.dlb:active{transform:translateY(1px)}
+.dlb .t{display:block;font-weight:750;font-size:15px;line-height:1.3}
+.dlb .s{display:block;font-size:13px;font-weight:550;color:#3c5d73;line-height:1.35}
+.dlb.main{background:var(--yel);color:#1d2730}
+.dlb.main .s{color:#4a3f00}
+.dlb.ghost{background:transparent;color:#a6d7ee;box-shadow:inset 0 0 0 1px rgba(166,215,238,.4)}
+.dlb.ghost .s{color:#86b9d2}
+.here{font-style:normal;font-size:13px;font-weight:700;background:var(--blue);color:#fff;border-radius:4px;padding:0 6px;margin-left:6px}
+.tray .none{margin:0;color:#ffc9bd;font-size:14px}
+.tray .more{color:#a6d7ee;font-weight:650;font-size:15px;align-self:flex-start;padding:6px 0}
+
+/* sections */
+.band{padding-block:clamp(40px,5vw,76px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+#apps{padding-top:0}
+.sh{margin:0 0 6px;font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.01em}
+.sd{margin:0 0 22px;color:var(--muted);max-width:62ch;font-size:17px}
+.fnote{display:none;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.fnote.on{display:flex}
+.fnote button{font-size:15px;font-weight:650;font-family:inherit;color:var(--focus);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px}
+
+/* log */
+.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.log li{display:grid;grid-template-columns:6.5em 10.5em 9em minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.log li[hidden]{display:none}
+.log time{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.la{display:flex;align-items:center;gap:9px;font-weight:750}
+.la .ai{width:26px;height:26px;border-radius:7px}
+.lv{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv .old{color:var(--muted)}
+.lt{color:var(--ink)}
+
+/* package backs */
+.backs{display:grid;gap:44px}
+.back{background:var(--panel);border-radius:0 0 18px 18px;position:relative;scroll-margin-top:24px;box-shadow:0 0 0 1px var(--line),0 10px 28px rgba(10,30,45,.07)}
+.back[hidden]{display:none}
+.back::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:conic-gradient(from -45deg at 50% 100%,var(--c) 90deg,transparent 0) 0 0/14px 100% repeat-x}
+.bhead{background:var(--c);color:var(--ci);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 26px;padding:20px 28px;align-items:center}
+.bhead .pk{height:128px;width:auto}
+.bhead h3{margin:0;font-size:clamp(32px,3.6vw,42px);line-height:1.05}
+.bhead h3 small{font:700 17px "Pretendard Variable",Pretendard,sans-serif;margin-left:8px}
+.bhead .lead{margin:6px 0 0;font-size:18px;font-weight:600;max-width:46ch}
+.bhead .dl{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:520px}
+.bhead .dlb{box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.08)}
+.bhead .dlb.ghost{color:var(--ci);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ci) 45%,transparent)}
+.bhead .dlb.ghost .s{color:inherit}
+.bbody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:30px;padding:26px 28px 30px}
+.bbody h4{margin:0 0 12px;font-size:24px;line-height:1.15}
+.bbody h4.nh{margin-top:24px}
+.bbody h5{margin:16px 0 8px;font-size:15px;font-weight:750}
+.bbody h5:first-of-type{margin-top:0}
+.bbody p{margin:0 0 12px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.feat li{position:relative;padding-left:17px}
+.feat li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--blue)}
+.facts{margin-top:22px;border:2px solid var(--ink);padding:8px 12px 4px}
+.facts h5{margin:0;font-size:19px;font-weight:850;border-bottom:7px solid var(--ink);padding-bottom:3px}
+.facts table{width:100%;border-collapse:collapse;font-size:15px}
+.facts th,.facts td{padding:6px 0;border-bottom:1px solid var(--ink);vertical-align:top}
+.facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+.facts th{text-align:left;font-weight:750;white-space:nowrap;padding-right:12px}
+.facts td{text-align:right}
+.ramen{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:11px}
+.ramen li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+.ramen li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--c);color:var(--ci);display:grid;place-items:center;font:400 17px/1 "Do Hyeon",sans-serif;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 70%,#000)}
+.notes{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;color:var(--muted)}
+.notes li{padding-left:14px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:2px;background:var(--muted)}
+
+/* help */
+.help{background:var(--soft)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;margin:0}
+.faq div{padding:16px 0;border-top:2px solid var(--ink)}
+.faq dt{font-size:20px;line-height:1.3;margin-bottom:6px}
+.faq dd{margin:0;color:var(--ink)}
+.faq dd b{font-weight:750}
+
+/* footer */
+.foot{background:linear-gradient(90deg,#094c74,#0b5a87 50%,#094c74);color:#fff;padding:36px max(5vw,16px) 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}
+.foot .brand{display:flex;align-items:center;gap:14px}
+.foot .brand b{font-size:30px;line-height:1}
+.foot p{margin:0;color:#d9eefa;max-width:60ch}
+.foot .links{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
+.foot small{display:block;width:100%;color:#b6dcf1;font-size:13px}
+.ghostdrop{position:fixed;z-index:60;pointer-events:none;margin:0}
+
+/* responsive */
+@media(max-width:1060px){
+.face{grid-template-columns:minmax(0,1fr);grid-template-areas:"screen" "panel" "cab" "tray"}
+.panel{display:grid;grid-template-columns:1fr;align-items:start}
+.keys{grid-template-columns:repeat(auto-fit,minmax(7.6em,1fr))}
+.keys .wide{grid-column:auto}
+.tray{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}
+.tray .dl{flex-direction:row;flex-wrap:wrap}
+.tray .dlb{flex:1 1 15em}
+.tray .more{grid-column:1/-1}
+.bbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bbody>:first-child{grid-column:1/-1}
+.bhead{grid-template-columns:auto minmax(0,1fr)}
+.bhead .dl{grid-column:1/-1;justify-content:flex-start;max-width:none}
+}
+@media(max-width:760px){
+.glass{grid-template-columns:1fr}
+.playlist{flex-direction:row;overflow-x:auto;border-left:0;border-top:1px solid rgba(255,255,255,.08);padding:8px}
+.playlist h3{display:none}
+.playlist button{flex:none;grid-template-columns:auto auto}
+.kg{display:flex;align-items:center;gap:10px}
+.kg h3{margin:0;flex:none;min-width:2.4em}
+.keys{display:flex;gap:8px;overflow-x:auto;padding:6px;margin:-6px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.keys .key{flex:1 0 auto;padding-inline:12px;scroll-snap-align:start}
+.log li{grid-template-columns:auto minmax(0,1fr);gap:2px 14px}
+.lv{grid-column:1}
+.lt{grid-column:2}
+.faq{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.machine{padding:10px 10px 18px}
+.sign{padding:10px 12px;border-width:4px;border-radius:16px 16px 0 0}
+.sign nav{margin-left:-12px;width:calc(100% + 12px)}
+.sign nav a{padding:8px 10px;font-size:14px}
+.face{padding:10px;gap:12px}
+.now{padding:16px}
+.now .ai{width:56px;height:56px;border-radius:14px}
+.slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bay{height:124px}
+.bay .pk{height:102px}
+.coil{width:108px;height:38px}
+.nm{font-size:18px}
+.strip{grid-template-columns:auto minmax(0,1fr)}
+.strip .ver,.uw{display:none}
+.mver{display:inline}
+.plate{display:none}
+.now li:nth-child(n+3){display:none}
+.tray{grid-template-columns:1fr;gap:10px;padding:22px 12px 12px}
+.face.picked .tray{position:sticky;bottom:0;z-index:6;box-shadow:inset 0 12px 20px rgba(0,0,0,.75),0 -10px 24px rgba(0,0,0,.45)}
+.got{grid-template-columns:auto minmax(0,1fr) auto}
+.tray .tg{display:inline-flex;min-height:44px;padding:6px 12px;font-size:14px}
+.tray:not(.open) .dl .dlb:nth-child(n+2),.tray:not(.open) .got p,.tray:not(.open) .more{display:none}
+.tray:not(.open) .got .pk{height:44px}
+.got .pk{height:54px}
+.got h3{font-size:22px}
+.bhead{padding:18px;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.bhead .pk{height:92px}
+.bhead .dl{flex-direction:column;align-items:stretch}
+.bbody{grid-template-columns:1fr;padding:20px 18px 24px;gap:24px}
+.log li{grid-template-columns:1fr}
+.lv,.lt{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.6 10.4 4.6v6.9H3ZM11.6 4.4 21 3v8.5h-9.4ZM3 12.6h7.4v6.9L3 18.4ZM11.6 12.6H21V21l-9.4-1.3Z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.5 11.2a6.5 6.5 0 0 1 13 0ZM10.35 8.9a.95.95 0 1 0-1.9 0 .95.95 0 1 0 1.9 0ZM15.55 8.9a.95.95 0 1 0-1.9 0 .95.95 0 1 0 1.9 0Z"/><rect x="5.5" y="12.2" width="13" height="7.6" rx="1.8"/></g><path d="M8.1 4.6 9.4 6.9M15.9 4.6l-1.3 2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.5 2.5 3.7 5.4 3.7 8.6s-1.2 6.1-3.7 8.6c-2.5-2.5-3.7-5.4-3.7-8.6S9.5 5.9 12 3.4Z"/></g></symbol>
+  <symbol id="i-src" viewBox="0 0 24 24"><path d="m8 7.5-4.5 4.5L8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.6 5l-3.2 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="machine" id="top">
+  <div class="sign">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div>
+      <h1 class="dh">DS 앱 허브</h1>
+      <p>거창대성고에서 만든 앱을 고르고 받는 곳. 모두 무료예요.</p>
+    </div>
+    <nav aria-label="페이지 안내">
+      <a href="#pick">앱 고르기</a>
+      <a href="#log">업데이트 기록</a>
+      <a href="#apps">앱 설명서</a>
+      <a href="#help">설치 도움말</a>
+    </nav>
+  </div>
+
+  <div class="face">
+    <section class="screen" aria-labelledby="hScreen"><h2 class="sr" id="hScreen">최신 업데이트 화면</h2>
+      <div class="glass">
+        <div class="now" id="now" aria-live="polite"></div>
+        <div class="playlist" id="playlist"><h3>최근 업데이트</h3></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="hPanel"><h2 class="sr" id="hPanel">고르기 단추</h2>
+      <div class="plate" aria-hidden="true"><i></i><b class="dh">DS 매점</b><i></i></div>
+      <div class="kg"><h3>분류</h3><div class="keys" id="catKeys"></div></div>
+      <div class="kg"><h3>기기</h3><div class="keys" id="devKeys"></div></div>
+    </section>
+
+    <section class="cab" id="pick" aria-labelledby="hCab"><h2 class="sr" id="hCab">앱 진열 칸</h2>
+      <div class="slots" id="slots"></div>
+    </section>
+
+    <section class="tray" id="tray" aria-label="받는 곳" aria-live="polite"></section>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="log" aria-labelledby="logTitle">
+    <div class="wrap">
+      <h2 class="sh dh" id="logTitle">업데이트 기록</h2>
+      <p class="sd">새 버전이 나올 때마다 한 줄씩 쌓여요. 맨 위가 가장 최근이에요.</p>
+      <p class="fnote" data-fnote></p>
+      <ol class="log" id="logList"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="apps" aria-labelledby="appsTitle">
+    <div class="wrap">
+      <h2 class="sh dh" id="appsTitle">앱 설명서</h2>
+      <p class="sd">과자 봉지 뒷면처럼 앱마다 소개, 앱 정보, 설치 방법, 처음 쓰는 법을 모았어요.</p>
+      <p class="fnote" data-fnote></p>
+      <div class="backs" id="backs"></div>
+    </div>
+  </section>
+
+  <section class="band help" id="help" aria-labelledby="helpTitle">
+    <div class="wrap">
+      <h2 class="sh dh" id="helpTitle">설치가 안 될 때</h2>
+      <p class="sd">자주 막히는 곳을 모았어요. 앱별 자세한 방법은 위의 앱 설명서에 있어요.</p>
+      <dl class="faq">
+        <div><dt class="dh">Android에서 설치가 막혀요</dt><dd>받은 APK를 열면 <b>이 출처의 앱 설치</b>를 허용하라는 안내가 떠요. 설정으로 가서 허용을 켠 뒤 뒤로 돌아와 <b>설치</b>를 누르세요. 학교 기기에서 허용 메뉴가 막혀 있으면 기기 관리 담당 선생님께 문의하세요.</dd></div>
+        <div><dt class="dh">Windows에서 'PC 보호' 경고가 떠요</dt><dd>코드 서명이 없는 프로그램이라 뜨는 경고예요. <b>추가 정보 → 실행</b>을 누르면 돼요. Edge에서 받기가 막히면 다운로드 목록의 <b>… → 유지 → ∨ → 그래도 계속</b>을 누르세요.</dd></div>
+        <div><dt class="dh">APK가 두 개예요. 무엇을 받나요?</dt><dd>요즘 휴대폰·태블릿·전자칠판은 대부분 <b>Android용 APK</b>(64비트)예요. 설치가 안 되는 오래된 기기만 <b>32비트용</b>을 받으세요.</dd></div>
+        <div><dt class="dh">새 버전은 어떻게 받나요?</dt><dd><b>DSnote</b>는 ⋮ 메뉴 ▸ 앱 정보 · 업데이트, <b>YTDL</b>은 옵션 → 앱 정보 → 업데이트 확인, <b>DSmuse</b>는 설정 → 업데이트 확인에서 받아요. <b>TabGame</b>은 이 페이지에서 새 APK를 받아 덮어 설치하고, 웹 앱은 새로고침만 하면 돼요.</dd></div>
+        <div><dt class="dh">TabGame 함께 하기가 연결되지 않아요</dt><dd>학교 공유기가 기기끼리의 연결을 막는 경우가 있어요. 한 기기의 <b>핫스팟</b>을 켜고 모두 거기에 연결하면 인터넷 없이도 함께 할 수 있어요.</dd></div>
+        <div><dt class="dh">로그인 계정이 없어요</dt><dd><b>대성모여락</b> 선생님 계정과 <b>dsdorm</b> 계정은 관리자가 만들어 드려요. 대성모여락 학생은 계정 없이 입장 코드만 있으면 돼요.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><b class="dh">DS 앱 허브</b></div>
+    <p>거창대성고 선생님이 수업과 학교생활에 쓰려고 직접 만든 앱이에요. 필요한 앱을 골라 가세요.</p>
+    <div class="links">
+      <a class="key yel" href="#top">자판기로 돌아가기</a>
+      <a class="key dark" href="https://github.com/leejsool">GitHub에서 모든 파일 보기</a>
+    </div>
+    <small id="asof"></small>
+  </div>
+</footer>
+
+<script src="apps.js"></script>
+<script>
+{
+const D = window.HUB;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const DEVS = [{id:'all',label:'모든 기기'},{id:'windows',label:'Windows'},{id:'android',label:'Android'},{id:'web',label:'웹'}];
+const DEVNAME = {windows:'Windows',android:'Android',web:'웹',src:'소스 코드'};
+const catLabel = id => (D.categories.find(c => c.id === id) || {}).label || '';
+const parts = s => s.split('-').map(Number);
+const md = s => { const [, m, d] = parts(s); return `${m}월 ${d}일`; };
+const mdot = s => { const [, m, d] = parts(s); return `${m}.${String(d).padStart(2,'0')}`; };
+const dot = s => s.replaceAll('-', '.');
+const days = (a, b) => { const [y1,m1,d1] = parts(a), [y2,m2,d2] = parts(b); return (Date.UTC(y2,m2-1,d2) - Date.UTC(y1,m1-1,d1)) / 864e5; };
+const isNewApp = a => a.since && days(a.since, D.updated) <= 45;
+const apps = [...D.apps].sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order);
+apps.forEach((a, i) => { a.code = String.fromCharCode(65 + Math.floor(i / 3)) + (i % 3 + 1); });
+const byId = Object.fromEntries(apps.map(a => [a.id, a]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(max-width: 600px)');
+const ua = navigator.userAgent;
+const here = /Android/i.test(ua) ? 'android' : /Windows/i.test(ua) ? 'windows' : '';
+const st = { cat: 'all', dev: 'all', sel: apps[0].id, news: apps[0].id };
+let uid = 0;
+
+const ic = id => `<svg class="ic" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const DORM = '<rect width="48" height="48" rx="11" fill="#0f74ad"/><path d="M9 22 24 11l15 11v17H9Z" fill="#fff"/><path d="M5.5 23 24 9l18.5 14" fill="none" stroke="#f5c400" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><g fill="#0f74ad"><rect x="13" y="24" width="6" height="5" rx="1"/><rect x="21" y="24" width="6" height="5" rx="1"/><rect x="29" y="24" width="6" height="5" rx="1"/><rect x="13" y="32" width="6" height="5" rx="1"/><rect x="29" y="32" width="6" height="5" rx="1"/><rect x="21" y="32" width="6" height="7" rx="1"/></g>';
+const appIcon = (a, cls) => a.icon ? `<img class="${cls}" src="${esc(a.icon)}" alt="" width="74" height="74">` : `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true">${DORM}</svg>`;
+const COIL = (() => {
+  const R = [0, 1, 2, 3].map(i => ({ y: 34 - i * 7, x: 46 - i * 2.5, r: 8 - i * .6 }));
+  const front = c => `A${c.x} ${c.r} 0 0 0 ${50 + c.x} ${c.y}`;
+  const f = `M${50 - R[0].x} ${R[0].y}${front(R[0])}`;
+  let b = `M${50 + R[0].x} ${R[0].y}`;
+  R.forEach((c, i) => {
+    const n = R[i + 1] || c;
+    if (i) b += front(c);
+    b += `A${(c.x + n.x) / 2} ${(c.r + n.r) / 2} 0 0 0 ${50 - n.x} ${n.y}`;
+  });
+  return { f, b };
+})();
+const art = (a, x, y, s) => a.icon ? `<image href="${esc(a.icon)}" x="${x}" y="${y}" width="${s}" height="${s}"/>` : `<g transform="translate(${x} ${y}) scale(${s / 48})">${DORM}</g>`;
+
+function bag(a, u) {
+  let p = 'M12 12';
+  for (let i = 1; i <= 12; i++) p += ` L${12 + i * 8} ${i % 2 ? 6 : 12}`;
+  p += ' C117 44 117 116 108 148';
+  for (let i = 1; i <= 12; i++) p += ` L${108 - i * 8} ${i % 2 ? 154 : 148}`;
+  p += ' C3 116 3 44 12 12Z';
+  let r = '';
+  for (let x = 15; x <= 105; x += 6) r += `M${x} 4v20M${x} 136v22`;
+  return `<ellipse cx="60" cy="158" rx="42" ry="3.5" fill="#000" opacity=".4"/>
+<path d="${p}" fill="${a.color}"/>
+<g clip-path="url(#c${u})"><rect width="120" height="24" fill="#000" opacity=".14"/><rect y="136" width="120" height="26" fill="#000" opacity=".14"/><path d="${r}" stroke="#fff" stroke-opacity=".2" stroke-width="1.2"/><rect width="120" height="162" fill="url(#s${u})"/></g>
+<circle cx="60" cy="71" r="31" fill="#fff"/>${art(a, 34, 45, 52)}
+<text x="60" y="124" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="${a.name.length > 6 ? 16 : 19}" fill="${a.ink}">${esc(a.name)}</text>
+<defs><clipPath id="c${u}"><path d="${p}"/></clipPath></defs>`;
+}
+function can(a, u) {
+  const body = 'M24 22v124a36 8 0 0 0 72 0V22Z';
+  const bands = a.id === 'dsrock'
+    ? '<rect x="24" y="112" width="72" height="5" fill="#f26a2e"/><rect x="24" y="119" width="72" height="5" fill="#36b3e6"/><rect x="24" y="126" width="72" height="5" fill="#f5c400"/>'
+    : '<rect x="24" y="112" width="72" height="14" fill="#0f74ad"/><rect x="24" y="128" width="72" height="4" fill="#36b3e6"/>';
+  return `<ellipse cx="60" cy="158" rx="38" ry="3.5" fill="#000" opacity=".4"/>
+<path d="${body}" fill="${a.color}"/>
+<g clip-path="url(#c${u})">${bands}<rect width="120" height="162" fill="url(#s${u})"/></g>
+<ellipse cx="60" cy="22" rx="36" ry="8" fill="#d6dee5"/><ellipse cx="60" cy="22" rx="29" ry="5.5" fill="#aebbc6"/><rect x="51" y="17" width="18" height="6" rx="3" fill="#eef2f5"/>
+<rect x="35" y="38" width="50" height="50" rx="13" fill="#fff"/>${art(a, 38, 41, 44)}
+<text x="60" y="104" text-anchor="middle" font-family="Do Hyeon, sans-serif" font-size="${a.name.length > 4 ? 14 : 17}" fill="${a.ink}">${esc(a.name)}</text>
+<defs><clipPath id="c${u}"><path d="${body}"/></clipPath></defs>`;
+}
+function pkg(a) {
+  const u = a.id + (++uid);
+  const shade = `<linearGradient id="s${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".24" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>`;
+  return `<svg class="pk" viewBox="0 0 120 162" aria-hidden="true"><defs>${shade}</defs>${a.shape === 'can' ? can(a, u) : bag(a, u)}</svg>`;
+}
+
+function ordered(a) {
+  const list = a.downloads.filter(d => st.dev === 'all' || d.dev === st.dev || (d.dev === 'src' && st.dev === 'all'));
+  const rank = d => (d.dev === 'src' ? 3 : here && d.dev === here ? 0 : 1);
+  return list.map((d, i) => ({ d, i })).sort((x, y) => rank(x.d) - rank(y.d) || x.i - y.i).map(x => x.d);
+}
+function dlb(d, main, mark) {
+  const web = d.dev === 'web';
+  const sub = [d.size, d.note].filter(Boolean).join(', ');
+  return `<a class="dlb${main ? ' main' : ''}${d.dev === 'src' ? ' ghost' : ''}" href="${esc(d.url)}"${web ? ' target="_blank" rel="noopener"' : ''}>${ic(d.dev)}<span><span class="t">${esc(d.label)}${mark ? '<em class="here">이 기기</em>' : ''}</span>${sub ? `<span class="s">${esc(sub)}</span>` : ''}</span></a>`;
+}
+const dlList = list => list.map((d, i) => dlb(d, i === 0 && d.dev !== 'src', here && d.dev === here && i === 0)).join('');
+
+function renderNews() {
+  const a = byId[st.news];
+  $('now').innerHTML = `${appIcon(a, 'ai')}<div>
+<h3 class="dh">${esc(a.name)}${a.version ? ` <span class="v">${esc(a.version)}</span>` : ''}</h3>
+<p class="lead">${isNewApp(a) ? '<em class="newtag">새 앱</em>' : ''}${esc(a.news.title)}</p></div>
+<ul>${a.news.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+<div class="acts">${a.devices.includes('web') ? `<a class="key yel" href="${esc(a.downloads[0].url)}" target="_blank" rel="noopener">${ic('web')}바로 열기</a>` : `<button class="key yel" type="button" data-pick="${a.id}">이 앱 받기</button>`}<a class="key dark" href="#app-${a.id}">설명서 보기</a></div>`;
+  $('playlist').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.news === st.news));
+}
+function renderPlaylist() {
+  $('playlist').insertAdjacentHTML('beforeend', apps.map(a =>
+    `<button type="button" data-news="${a.id}" aria-pressed="false"><span class="d">${mdot(a.date)}</span><span class="n">${esc(a.name)} ${esc(a.version)}</span></button>`).join(''));
+}
+function renderKeys() {
+  const count = id => apps.filter(a => a.cat === id).length;
+  $('catKeys').innerHTML = `<button class="key wide" type="button" data-cat="all" aria-pressed="true">전체 <span class="c">${apps.length}</span></button>` +
+    D.categories.map(c => `<button class="key" type="button" data-cat="${c.id}" aria-pressed="false">${esc(c.label)} <span class="c">${count(c.id)}</span></button>`).join('');
+  $('devKeys').innerHTML = DEVS.map(d => `<button class="key" type="button" data-dev="${d.id}" aria-pressed="${d.id === 'all'}">${d.id === 'all' ? '' : ic(d.id)}${d.label}</button>`).join('');
+}
+function renderSlots() {
+  $('slots').innerHTML = apps.map((a, i) => {
+    const devs = a.devices.map(d => DEVNAME[d]).join(', ');
+    return `<button class="slot" type="button" data-id="${a.id}" aria-pressed="false" aria-label="${a.code} ${esc(a.name)} ${a.version ? '버전 ' + esc(a.version) : '웹'}, ${md(a.date)} 업데이트, ${devs}">
+<span class="bay">${i === 0 ? '<span class="sticker dh">신상</span>' : ''}<span class="lamp">해당 없음</span><svg class="coil b" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="${COIL.b}"/></svg>${pkg(a)}<svg class="coil f" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path d="${COIL.f}"/></svg></span>
+<span class="strip"><b class="code dh">${a.code}</b><span class="nm dh">${esc(a.name)}</span><span class="ver">${a.version ? esc(a.version) : '웹'}</span>
+<span class="meta"><span class="mver">${a.version ? esc(a.version) : '웹'}</span>${mdot(a.date)}<span class="uw"> 업데이트</span><span class="devs">${a.devices.map(ic).join('')}</span></span></span></button>`;
+  }).join('');
+}
+function renderTray() {
+  $('tray').classList.remove('open');
+  const a = byId[st.sel];
+  const list = ordered(a);
+  $('tray').innerHTML = `<h2 class="sr">받는 곳</h2><div class="got"><span class="mini">${pkg(a)}</span><div><h3 class="dh">${esc(a.name)}${a.version ? `<small>${esc(a.version)}</small>` : ''}</h3><p>${esc(a.tagline)}</p></div>${list.length > 1 ? `<button class="key dark tg" type="button" aria-expanded="false" data-tg="${list.length - 1}">다른 파일 ${list.length - 1}</button>` : ''}</div>
+${list.length ? `<div class="dl">${dlList(list)}</div>` : `<p class="none">${esc(a.name)}에는 ${DEVNAME[st.dev]}용 파일이 없어요. <button class="key dark" type="button" data-dev="all">모든 기기 보기</button></p>`}
+<a class="more" href="#app-${a.id}">설치·사용 설명 보기</a>`;
+}
+function renderLog() {
+  $('logList').innerHTML = D.log.map(l => {
+    const a = byId[l.app];
+    const ver = l.to ? `${l.from ? `<span class="old">${esc(l.from)}</span> → ` : ''}<b>${esc(l.to)}</b>` : '<b>웹</b>';
+    return `<li data-app="${a.id}"><time datetime="${l.date}">${dot(l.date)}</time><span class="la">${appIcon(a, 'ai')}${esc(a.name)}</span><span class="lv">${ver}${l.isNew ? ' <em class="newtag">새 앱</em>' : ''}</span><span class="lt">${esc(l.text)}</span></li>`;
+  }).join('');
+}
+const steps = groups => groups.map(g => `${g.title ? `<h5>${esc(g.title)}</h5>` : ''}<ol class="ramen">${g.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`).join('');
+function renderBacks() {
+  $('backs').innerHTML = D.apps.slice().sort((x, y) => x.order - y.order).map(a => `<article class="back" id="app-${a.id}" data-app="${a.id}" style="--c:${a.color};--ci:${a.ink}">
+<header class="bhead">${pkg(a)}<div><h3 class="dh">${esc(a.name)}${a.alias ? `<small>${esc(a.alias)}</small>` : ''}</h3><p class="lead">${esc(a.tagline)}</p></div>
+<div class="dl">${a.downloads.map((d, i) => dlb(d, i === 0, false)).join('')}</div></header>
+<div class="bbody">
+<div><h4 class="dh">이런 앱이에요</h4><p>${esc(a.desc)}</p><ul class="feat">${a.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+<div class="facts"><h5>앱 정보</h5><table><tbody><tr><th scope="row">분류</th><td>${esc(catLabel(a.cat))}</td></tr>${a.info.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}${a.releases ? `<tr><th scope="row">지난 버전</th><td><a href="${esc(a.releases)}">GitHub 릴리스</a></td></tr>` : ''}</tbody></table></div></div>
+<div><h4 class="dh">${a.devices.includes('web') ? '여는 방법' : '설치 방법'}</h4>${steps(a.install)}</div>
+<div><h4 class="dh">처음 쓰는 법</h4>${steps(a.usage)}${a.notes?.length ? `<h4 class="dh nh">알아 둘 점</h4><ul class="notes">${a.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
+</div></article>`).join('');
+}
+
+const match = a => (st.cat === 'all' || a.cat === st.cat) && (st.dev === 'all' || a.devices.includes(st.dev));
+function applyFilter() {
+  document.querySelectorAll('[data-cat]').forEach(b => b.matches('.keys *') && b.setAttribute('aria-pressed', b.dataset.cat === st.cat));
+  document.querySelectorAll('#devKeys [data-dev]').forEach(b => b.setAttribute('aria-pressed', b.dataset.dev === st.dev));
+  document.querySelectorAll('.slot').forEach(s => s.classList.toggle('out', !match(byId[s.dataset.id])));
+  document.querySelectorAll('#logList li, .back').forEach(el => { el.hidden = !match(byId[el.dataset.app]); });
+  const on = st.cat !== 'all' || st.dev !== 'all';
+  const what = [st.cat !== 'all' ? catLabel(st.cat) : '', st.dev !== 'all' ? DEVNAME[st.dev] + '에서 쓰는 앱' : ''].filter(Boolean).join(', ');
+  const n = apps.filter(match).length;
+  document.querySelectorAll('[data-fnote]').forEach(p => {
+    p.classList.toggle('on', on);
+    p.innerHTML = on ? `<span>지금 ${esc(what)}만 보여요 (${n}개).</span><button type="button" data-reset>모두 보기</button>` : '';
+  });
+  renderTray();
+}
+function select(id, drop) {
+  st.sel = id;
+  document.querySelectorAll('.slot').forEach(s => {
+    const on = s.dataset.id === id;
+    s.setAttribute('aria-pressed', on);
+    s.classList.toggle('lit', on || s.dataset.id === apps[0].id);
+  });
+  const from = drop && !reduce.matches ? document.querySelector(`.slot[data-id="${id}"] .pk`) : null;
+  const fr = from && from.getBoundingClientRect();
+  if (drop) document.querySelector('.face').classList.add('picked');
+  renderTray();
+  const tr = $('tray').getBoundingClientRect();
+  if (drop && !phone.matches && tr.top > innerHeight - 140) $('tray').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'nearest' });
+  else if (fr) fall(from, fr);
+}
+function fall(src, a) {
+  const tgt = document.querySelector('#tray .mini .pk');
+  if (!tgt || !src.animate) return;
+  const b = tgt.getBoundingClientRect();
+  if (b.top > innerHeight || b.bottom < 0 || a.bottom < 0 || a.top > innerHeight) return;
+  const g = src.cloneNode(true);
+  g.classList.add('ghostdrop');
+  Object.assign(g.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+  document.body.append(g);
+  tgt.style.visibility = 'hidden';
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), s = b.height / a.height;
+  const an = g.animate([
+    { transform: 'translate(0,0)' },
+    { transform: 'translate(0,-10px)', offset: .16 },
+    { transform: `translate(${dx}px,${dy}px) scale(${s}) rotate(9deg)` }
+  ], { duration: 560, easing: 'cubic-bezier(.5,0,.86,.45)' });
+  const done = () => { g.remove(); tgt.style.visibility = ''; tgt.animate([{ transform: 'translateY(-7px) rotate(-4deg)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+  an.onfinish = done; an.oncancel = done;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a');
+  if (!t) return;
+  if (t.matches('.slot')) select(t.dataset.id, true);
+  else if (t.dataset.pick) { select(t.dataset.pick, true); }
+  else if (t.dataset.news) { st.news = t.dataset.news; renderNews(); }
+  else if (t.dataset.cat) { st.cat = t.dataset.cat; applyFilter(); }
+  else if (t.dataset.dev) { st.dev = t.dataset.dev; applyFilter(); }
+  else if (t.dataset.tg) { const o = $('tray').classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? '접기' : `다른 파일 ${t.dataset.tg}`; }
+  else if (t.hasAttribute('data-reset')) { st.cat = 'all'; st.dev = 'all'; applyFilter(); }
+});
+
+renderPlaylist(); renderNews(); renderKeys(); renderSlots(); renderLog(); renderBacks();
+select(st.sel, false); applyFilter();
+const [uy, um, ud] = parts(D.updated);
+$('asof').textContent = `앱 정보는 각 앱의 GitHub 릴리스와 업데이트 기록을 바탕으로 ${uy}년 ${um}월 ${ud}일에 정리했어요.`;
+}
+</script>
+</body>
+</html>
