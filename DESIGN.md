@@ -53,6 +53,11 @@ typography:
     fontSize: "15px"
     fontWeight: 650
     lineHeight: 1.2
+  key-caption:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "12.5px"
+    fontWeight: 650
+    lineHeight: 1.2
   figure:
     fontFamily: "Pretendard Variable, Pretendard, sans-serif"
     fontSize: "13px"
@@ -308,6 +313,13 @@ One article per app, in the app's own color.
 
 ### FAQ
 A two-column definition list on the soft band. Each question is Do Hyeon 20px under a 2px ink rule, and key UI words in the answer are bold.
+
+### Side Keypad
+A navy fitting (`#0b4f78 → #083f61`, left corners 16px/14px, flush with the right edge of the window, a 1px light inner edge and a neutral drop shadow `-3px 8px 22px rgba(0,0,0,.3)`) that carries the page's anchors as keys, so the visitor can jump between sections from anywhere. It is a machine part, so it keeps its colors in both schemes.
+- **Keys:** a keycap-white **맨 위** key with an up-arrow, then **앱 고르기**, **업데이트 기록**, **앱 설명서**, **설치 도움말** as dark keys, each with a drawn 24px-grid line icon (2x2 slots, bulleted list, open book, question mark). The section in view is the one yellow key (`aria-current`); 맨 위 is an action and never lights.
+- **Wide (1340px and up, at least 600px tall):** a vertical rail centred on the right edge, always visible. Keys are 56px wide, icon over a 12.5px label (two lines where needed); the four section keys share one height (70px) and sit under a seam below 맨 위. At 1340px the rail fits the right margin beside the machine and the paper column.
+- **Narrow (below that):** two 50px keys, **맨 위** and **목차** (12.5px labels), dock at the bottom right. They slide in only once the machine has scrolled above them, so they never cover the keypad or the phone's sticky pickup tray, and they rest 12px above the footer when it comes into view. 목차 opens the four section keys as a labelled panel to its left (15px, 46px tall); a key, a click outside or Escape closes it.
+- **States:** hover, pointer light and press follow the keypad keys; focus is the yellow ring; no slide under reduced motion; hidden in print.
 
 ### Footer
 A deep-blue sheen band with the three-stripe mark and "DS 앱 허브" in Do Hyeon 30px, one sentence, a yellow "자판기로 돌아가기" key and a dark GitHub key.

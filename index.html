@@ -316,6 +316,27 @@ a{color:inherit;text-underline-offset:3px}
 .log li{grid-template-columns:1fr}
 .lv,.lt{grid-column:1}
 }
+/* side keypad: quick jumps on a navy panel docked to the right edge, a piece of the machine that follows the visitor down the page.
+   Narrow screens: two keys (맨 위, 목차) slide in once the machine has scrolled by and rest above the footer; 목차 opens the list beside them. */
+.side{position:fixed;z-index:40;right:0;bottom:var(--sb,16px);display:flex;flex-direction:column;gap:5px;padding:6px 5px 6px 6px;border-radius:14px 0 0 14px;background:linear-gradient(180deg,#0b4f78,#083f61);box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.25),-3px 8px 22px rgba(0,0,0,.3);visibility:hidden;transform:translateX(calc(100% + 6px));transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.side.show{visibility:visible;transform:none;transition-delay:0s}
+.side :focus-visible{outline-color:var(--yel)}
+.side .sk{flex-direction:column;gap:3px;width:50px;min-height:52px;padding:7px 2px 6px;font-size:12.5px;line-height:1.2;text-align:center}
+.side .sk .ic{width:21px;height:21px}
+.side .key[aria-current]{background:var(--yel);color:#1d2730;--spot:rgba(255,255,255,.72);transform:translateY(1px);box-shadow:inset 0 -1px 0 rgba(8,63,96,.3),0 1px 2px rgba(0,0,0,.2)}
+.side .tog[aria-expanded=true]{background:rgba(255,255,255,.24);transform:translateY(1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.sl{list-style:none;margin:0;position:absolute;right:calc(100% + 8px);bottom:0;display:flex;flex-direction:column;gap:6px;padding:7px;border-radius:14px;background:linear-gradient(180deg,#0b4f78,#083f61);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.25),0 10px 26px rgba(0,0,0,.34);visibility:hidden;opacity:0;transform:translateX(10px);transition:opacity .16s,transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s .24s}
+.side.open .sl{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.sl li{display:flex}
+.sl .sk{flex-direction:row;justify-content:flex-start;gap:10px;width:100%;min-height:46px;padding:8px 18px 8px 12px;font-size:15px;white-space:nowrap;text-align:left}
+@media(min-width:1340px) and (min-height:600px){
+.side,.side.show{top:50%;bottom:auto;visibility:visible;transform:translateY(-50%);transition:none;gap:6px;padding:7px 4px 7px 7px}
+.side .tog{display:none}
+.sl{position:static;visibility:visible;opacity:1;transform:none;transition:none;background:none;border-radius:0;padding:7px 0 0;border-top:1px solid rgba(0,0,0,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.side .sk,.sl .sk{flex-direction:column;justify-content:center;gap:4px;width:56px;min-height:0;padding:8px 2px 7px;font-size:12.5px;white-space:normal;text-align:center}
+.sl .sk{min-height:70px}
+}
+@media print{.side{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -324,6 +345,12 @@ a{color:inherit;text-underline-offset:3px}
   <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.6 10.4 4.6v6.9H3ZM11.6 4.4 21 3v8.5h-9.4ZM3 12.6h7.4v6.9L3 18.4ZM11.6 12.6H21V21l-9.4-1.3Z"/></symbol>
   <symbol id="i-android" viewBox="0 0 24 24"><g fill="currentColor"><path fill-rule="evenodd" d="M5.5 11.2a6.5 6.5 0 0 1 13 0ZM10.35 8.9a.95.95 0 1 0-1.9 0 .95.95 0 1 0 1.9 0ZM15.55 8.9a.95.95 0 1 0-1.9 0 .95.95 0 1 0 1.9 0Z"/><rect x="5.5" y="12.2" width="13" height="7.6" rx="1.8"/></g><path d="M8.1 4.6 9.4 6.9M15.9 4.6l-1.3 2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8M12 3.4c2.5 2.5 3.7 5.4 3.7 8.6s-1.2 6.1-3.7 8.6c-2.5-2.5-3.7-5.4-3.7-8.6S9.5 5.9 12 3.4Z"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 4.5h14M12 20.5V9.2M6.9 14.3 12 9.2l5.1 5.1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4.5 6.8h15M4.5 12h15M4.5 17.2h15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-pick" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></g></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M9.6 6.5h10M9.6 12h10M9.6 17.5h10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><g fill="currentColor"><circle cx="5" cy="6.5" r="1.4"/><circle cx="5" cy="12" r="1.4"/><circle cx="5" cy="17.5" r="1.4"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.9C10 5.4 7 4.9 3.8 5.4v13.1c3.2-.5 6.2 0 8.2 1.5 2-1.5 5-2 8.2-1.5V5.4C17 4.9 14 5.4 12 6.9Zm0 0V20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.7a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.4"/></g><circle cx="12" cy="16.9" r="1.2" fill="currentColor"/></symbol>
 </svg>
 
 <header class="machine" id="top">
@@ -409,6 +436,17 @@ a{color:inherit;text-underline-offset:3px}
     <small id="asof"></small>
   </div>
 </footer>
+
+<nav class="side" id="side" aria-label="빠른 이동">
+  <a class="key sk up" href="#top"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span>맨 위</span></a>
+  <button class="key dark sk tog" type="button" aria-expanded="false" aria-controls="sideList"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span>목차</span></button>
+  <ul class="sl" id="sideList">
+    <li><a class="key dark sk" href="#pick" data-sec="pick"><svg class="ic" aria-hidden="true"><use href="#i-pick"/></svg><span>앱 고르기</span></a></li>
+    <li><a class="key dark sk" href="#log" data-sec="log"><svg class="ic" aria-hidden="true"><use href="#i-log"/></svg><span>업데이트 기록</span></a></li>
+    <li><a class="key dark sk" href="#apps" data-sec="apps"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>앱 설명서</span></a></li>
+    <li><a class="key dark sk" href="#help" data-sec="help"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>설치 도움말</span></a></li>
+  </ul>
+</nav>
 
 <script src="apps.js"></script>
 <script>
@@ -676,10 +714,41 @@ document.addEventListener('pointermove', e => {
   pm = e;
 }, { passive: true });
 
+/* side keypad: the key of the section in view turns yellow; on narrow screens the keypad slides in once the machine has scrolled by, rests above the footer, and 목차 opens the list */
+const side = $('side'), tog = side.querySelector('.tog'), foot = document.querySelector('.foot');
+const wideSide = matchMedia('(min-width: 1340px) and (min-height: 600px)');
+const SECS = [['pick', document.querySelector('.machine')], ['log', $('log')], ['apps', $('apps')], ['help', $('help')]];
+const openSide = o => { side.classList.toggle('open', o); tog.setAttribute('aria-expanded', o); };
+function spy() {
+  const h = innerHeight;
+  let cur = 'pick';
+  SECS.forEach(([k, el]) => { if (el.getBoundingClientRect().top <= h * .3) cur = k; });
+  if (scrollY + h >= document.documentElement.scrollHeight - 4) cur = 'help';
+  side.querySelectorAll('[data-sec]').forEach(a => a.dataset.sec === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  if (wideSide.matches) { side.classList.add('show'); return; }
+  const sb = Math.max(16, Math.round(h - foot.getBoundingClientRect().top + 12));
+  side.style.setProperty('--sb', sb + 'px');
+  const show = SECS[0][1].getBoundingClientRect().bottom < h - sb - side.offsetHeight - 12;
+  side.classList.toggle('show', show);
+  if (!show) openSide(false);
+}
+addEventListener('scroll', spy, { passive: true });
+addEventListener('resize', spy);
+tog.addEventListener('click', () => openSide(!side.classList.contains('open')));
+side.addEventListener('click', e => { if (e.target.closest('a')) openSide(false); });
+document.addEventListener('click', e => { if (!side.contains(e.target)) openSide(false); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !side.classList.contains('open')) return;
+  const back = side.contains(document.activeElement);
+  openSide(false);
+  if (back) tog.focus();
+});
+
 renderPlaylist(); renderNews(); renderKeys(); renderSlots(); renderLog(); renderBacks();
 select(st.sel, false); applyFilter();
 const [uy, um, ud] = parts(D.updated);
 $('asof').textContent = `앱 정보는 각 앱의 GitHub 릴리스와 업데이트 기록을 바탕으로 ${uy}년 ${um}월 ${ud}일에 정리했어요.`;
+spy();
 }
 </script>
 </body>
