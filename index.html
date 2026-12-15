@@ -449,9 +449,21 @@ a{color:inherit;text-underline-offset:3px}
 </nav>
 
 <script src="apps.js"></script>
+<script src="releases.js"></script>
 <script>
 {
 const D = window.HUB;
+// releases.js(자동): apps.js 보다 새 GitHub 릴리스가 있으면 그 내용으로 덮어 보여 줌.
+// apps.js 의 version 이 base 와 다르면(직접 새 버전을 적었으면) 건너뜀.
+for (const a of D.apps) {
+  const r = window.HUB_RELEASES?.apps?.[a.id];
+  if (!r || r.base !== a.version) continue;
+  Object.assign(a, { version: r.version, date: r.date, info: r.info, news: r.news });
+  a.downloads = a.downloads.map(d => { const n = r.downloads.find(x => x.from === d.url); return n ? { ...d, url: n.url, size: n.size } : d; });
+  D.log.unshift(...r.log.map(l => ({ ...l, app: a.id })));
+  if (r.date > D.updated) D.updated = r.date;
+}
+D.log.sort((x, y) => y.date.localeCompare(x.date));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const DEVS = [{id:'all',label:'모든 기기'},{id:'windows',label:'Windows'},{id:'android',label:'Android'},{id:'web',label:'웹'}];

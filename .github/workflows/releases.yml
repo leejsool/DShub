@@ -1,0 +1,55 @@
+# 1시간마다 각 앱의 GitHub 릴리스를 확인해 releases.js 를 고칩니다.
+# 바뀐 것이 있을 때만 커밋하고 GitHub Pages 를 다시 배포합니다.
+# Actions 탭 → '릴리스 확인' → Run workflow 로 바로 돌릴 수도 있어요.
+name: 릴리스 확인
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - apps.js
+      - tools/sync-releases.mjs
+      - .github/workflows/releases.yml
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: 릴리스 읽기
+        run: node tools/sync-releases.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: 바뀌었으면 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- releases.js; then
+            echo "바뀐 것 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add releases.js
+          git commit -m "릴리스 자동 반영"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || echo "Pages 다시 배포 요청 실패(다음 배포 때 반영)"
