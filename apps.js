@@ -6,7 +6,7 @@
   날짜는 "2026-12-10"처럼 적습니다. 진열 칸 순서는 date 가 최신인 앱부터 저절로 정해집니다.
 */
 window.HUB = {
-  updated: "2026-12-10",
+  updated: "2026-12-15",
   github: "https://github.com/leejsool",
 
   categories: [
@@ -19,7 +19,7 @@ window.HUB = {
   apps: [
     {
       id: "dsmuse", order: 1, name: "DSmuse", cat: "media",
-      devices: ["windows", "android"], version: "1.1.4", date: "2026-12-10", since: "2026-12-05",
+      devices: ["windows", "android"], version: "1.1.6", date: "2026-12-11", since: "2026-12-05",
       color: "#f29a7e", ink: "#3d150a", shape: "bag", icon: "assets/icons/dsmuse.png",
       tagline: "음원을 악기별로 나누고, 악보와 코드로 바꿔 연주하는 음악 앱",
       desc: "노래 파일을 악기별로 분리하고, 음정과 박자를 따내 악보로 만들어요. 코드를 따고 코드나 악보를 연주해 들을 수 있고, 직접 연주한 소리를 녹음하면 바로 악보로 옮겨 줘요. 분석은 모두 기기 안에서 해요.",
@@ -27,14 +27,14 @@ window.HUB = {
         "음원을 보컬·드럼·베이스·기타·피아노 등 악기별로 분리",
         "노래 채보와 악기별 채보로 악보 만들기",
         "코드 따기, 코드 악보와 여러 가지 코드 연주 방식",
-        "악보와 코드를 피아노 소리로 재생",
+        "악보와 코드를 실제에 가까운 피아노 소리로 재생, 잔향 켜고 끄기",
         "연주를 녹음하면 실시간으로 악보에 옮기기",
-        "악보 편집과 내보내기, 악보 이미지 읽기"
+        "악보 편집과 내보내기, 악보 이미지 읽기와 확대해 보기"
       ],
       downloads: [
-        { dev: "windows", label: "Windows 설치 파일", size: "61MB", note: "Windows 10·11 64비트", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.4/DSmuse-1.1.4-windows-setup.exe" },
-        { dev: "android", label: "Android용 APK", size: "94MB", note: "대부분의 휴대폰·태블릿", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.4/DSmuse-1.1.4-android-arm64.apk" },
-        { dev: "android", label: "Android 32비트용 APK", size: "81MB", note: "오래된 기기", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.4/DSmuse-1.1.4-android-arm.apk" }
+        { dev: "windows", label: "Windows 설치 파일", size: "88MB", note: "Windows 10·11 64비트", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.6/DSmuse-1.1.6-windows-setup.exe" },
+        { dev: "android", label: "Android용 APK", size: "137MB", note: "대부분의 휴대폰·태블릿", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.6/DSmuse-1.1.6-android-arm64.apk" },
+        { dev: "android", label: "Android 32비트용 APK", size: "123MB", note: "오래된 기기", url: "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.6/DSmuse-1.1.6-android-arm.apk" }
       ],
       releases: "https://github.com/leejsool/DSmuse-releases/releases",
       install: [
@@ -59,17 +59,17 @@ window.HUB = {
         "비상업 용도로만 쓰세요. 음원 분리 모델(CC BY-NC 4.0)과 악보 읽기 모델은 상업적으로 쓸 수 없어요.",
         "새 버전은 앱이 알려 줘요. 설정 → 업데이트 확인으로 직접 확인해도 되고, 프로젝트와 설정은 그대로 남아요."
       ],
-      info: [["버전", "1.1.4"], ["업데이트", "2026.12.10"], ["기기", "Windows 10·11, Android"], ["파일 크기", "61MB, APK 94MB"], ["이용 조건", "비상업 용도"]],
-      news: { title: "채보와 코드 재생이 더 정확해졌어요", points: [
-        "노래 채보: 드럼 없는 간주에서 박이 어긋나던 문제를 고쳐 시험곡 정확도가 92.1%에서 93.3%로 올랐어요",
-        "악기별 채보: 베이스 같은 악기 음을 소리 나는 순간에 맞췄어요",
-        "코드 재생이 1마디부터 제 빠르기로 시작해요",
-        "홈에서 '모델 관리'를 바로 열 수 있어요"
+      info: [["버전", "1.1.6"], ["업데이트", "2026.12.11"], ["기기", "Windows 10·11, Android"], ["파일 크기", "88MB, APK 137MB"], ["이용 조건", "비상업 용도"]],
+      news: { title: "피아노 소리가 실제 피아노에 가까워졌어요", points: [
+        "새 피아노 음색: 길게 누른 음이 같은 소리를 되풀이하지 않고 자연스럽게 잦아들어요",
+        "악보 재생·건반·소리 내보내기에 방 울림(잔향)을 더했어요. 설정 → 소리 → 잔향에서 끌 수 있어요",
+        "악보 이미지를 확대·축소하고 끌어서 볼 수 있어요. 악보 읽기로 읽은 코드가 코드 화면에도 나와요",
+        "새 피아노 소리 때문에 설치 파일이 Windows 약 26MB, Android 약 41MB 커졌어요"
       ] }
     },
     {
       id: "ytdl", order: 2, name: "YTDL", cat: "media",
-      devices: ["windows", "android"], version: "1.0.2", date: "2026-12-07", since: "2026-11-16",
+      devices: ["windows", "android"], version: "1.0.3", date: "2026-12-15", since: "2026-11-16",
       color: "#6f52d9", ink: "#ffffff", shape: "bag", icon: "assets/icons/ytdl.png",
       tagline: "유튜브 음원과 영상을 원하는 부분만 잘라 받는 앱",
       desc: "링크나 검색어를 넣으면 음원(MP3·M4A·OPUS)이나 영상(MP4)으로 받아요. 받기 전에 필요한 구간만 고를 수 있고, 받은 뒤에도 음량을 키우거나 앞뒤를 잘라 새 파일로 저장해요.",
@@ -82,9 +82,9 @@ window.HUB = {
         "Android: 유튜브 앱 '공유' → YTDL로 링크 보내기"
       ],
       downloads: [
-        { dev: "windows", label: "Windows 설치 파일", size: "11MB", note: "Windows 10·11 64비트", url: "https://github.com/leejsool/YTDL/releases/download/v1.0.2/YTDL-1.0.2-windows-setup.exe" },
-        { dev: "windows", label: "Windows zip", size: "13MB", note: "설치 없이 쓰기", url: "https://github.com/leejsool/YTDL/releases/download/v1.0.2/YTDL-1.0.2-windows-x64.zip" },
-        { dev: "android", label: "Android용 APK", size: "81MB", note: "Android 10 이상, 64비트", url: "https://github.com/leejsool/YTDL/releases/download/v1.0.2/YTDL-1.0.2-android-arm64.apk" }
+        { dev: "windows", label: "Windows 설치 파일", size: "11MB", note: "Windows 10·11 64비트", url: "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-windows-setup.exe" },
+        { dev: "windows", label: "Windows zip", size: "13MB", note: "설치 없이 쓰기", url: "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-windows-x64.zip" },
+        { dev: "android", label: "Android용 APK", size: "81MB", note: "Android 10 이상, 64비트", url: "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-android-arm64.apk" }
       ],
       releases: "https://github.com/leejsool/YTDL/releases",
       install: [
@@ -100,7 +100,7 @@ window.HUB = {
       ],
       usage: [
         { steps: [
-          "다운로드 탭에 유튜브 링크나 검색어를 넣어요.",
+          "다운로드 탭에 유튜브 링크나 검색어를 넣어요. 링크를 복사해 두고 앱을 열면 저절로 읽어요.",
           "음원 또는 영상과 화질을 골라요. 단추마다 예상 용량이 보여요.",
           "필요하면 구간을 켜서 원하는 부분만, 음량도 정한 뒤 받아요.",
           "받은 파일은 음원 편집·영상 편집 탭에서 다시 잘라 새 파일로 저장해요."
@@ -108,14 +108,15 @@ window.HUB = {
       ],
       notes: [
         "저장 위치: Windows는 옵션 탭에서 고른 폴더, Android는 Music/YTDL(음원)과 Movies/YTDL(영상)이에요.",
-        "새 버전은 옵션 → 앱 정보 → 업데이트 확인에서 받아요.",
+        "새 버전은 옵션 → 앱 정보 → 업데이트 확인에서 받아요. 설치 없이 쓰는 zip판은 새 zip을 받아요.",
         "저작권이 있는 영상은 수업과 개인 학습 범위에서만 쓰세요."
       ],
-      info: [["버전", "1.0.2"], ["업데이트", "2026.12.07"], ["기기", "Windows 10·11, Android 10 이상"], ["파일 크기", "11MB, APK 81MB"], ["값", "무료"]],
-      news: { title: "앱 안에서 유튜브를 검색해 바로 받아요", points: [
-        "링크 대신 검색어를 넣으면 썸네일·제목·길이가 목록으로 나와요",
-        "Android 새 설치에서 검색과 다운로드가 안 되던 문제를 고쳤어요",
-        "Android 설치 파일은 64비트(arm64) 하나로 정리했어요"
+      info: [["버전", "1.0.3"], ["업데이트", "2026.12.15"], ["기기", "Windows 10·11, Android 10 이상"], ["파일 크기", "11MB, APK 81MB"], ["값", "무료"]],
+      news: { title: "링크를 복사하고 앱을 열면 바로 보여요", points: [
+        "복사하거나 공유한 링크를 읽어 제목·썸네일·길이를 먼저 보여 줘요",
+        "정보를 불러오는 동안에도 형식·화질과 구간을 고를 수 있어요",
+        "같은 영상은 짧은 링크·쇼츠 링크로 열어도 다시 조회하지 않아요(앱을 켜 둔 30분 안)",
+        "Windows에서 다음 영상을 조회할 때 기다리는 시간을 줄였어요"
       ] }
     },
     {
@@ -160,14 +161,14 @@ window.HUB = {
     },
     {
       id: "dsnote", order: 4, name: "DSnote", cat: "learn",
-      devices: ["android"], version: "1.2.2", date: "2026-11-24",
+      devices: ["android"], version: "1.2.3", date: "2026-12-11",
       color: "#173c49", ink: "#ffffff", shape: "bag", icon: "assets/icons/dsnote.png",
       tagline: "전자칠판과 태블릿에서 쓰는 필기 앱, 휴대폰에서는 문서 뷰어로",
       desc: "한글(HWP), 워드, PPT, PDF 파일을 PDF로 바꿔 열고 그 위에 바로 필기해요. 수업 자료를 전자칠판에 띄워 쓰고, 태블릿으로 메모하고, 휴대폰으로는 가볍게 넘겨 보기 좋아요.",
       features: [
         "한글·워드·PPT·PDF 파일을 PDF로 바꿔 열기",
-        "펜·형광펜·지우개 필기, 긁어서 지우기",
-        "어디든 옮겨 두는 플로팅 툴바",
+        "펜·형광펜·지우개 필기, 긁어서 지우기, 도형 반듯하게 맞추기",
+        "어디든 옮겨 두는 플로팅 툴바, 실행 취소 단추",
         "나눠 보기와 탭으로 여러 문서를 함께 보기",
         "스크랩 메뉴",
         "업데이트 자동 확인(일주일에 한 번)"
@@ -180,7 +181,7 @@ window.HUB = {
         { title: "Android 전자칠판·태블릿·휴대폰", steps: [
           "'Android용 APK'를 눌러 DSnote.apk를 받아요.",
           "받은 파일을 열고 '이 출처의 앱 설치'를 허용해요.",
-          "설치를 누르면 끝이에요. 1.0.1~1.2.1을 쓰던 기기는 그대로 덮어 설치돼요."
+          "설치를 누르면 끝이에요. 1.0.1~1.2.2를 쓰던 기기는 그대로 덮어 설치돼요."
         ] }
       ],
       usage: [
@@ -195,11 +196,11 @@ window.HUB = {
         "1.0.0이나 0.3.0 이전 버전은 서명이 달라 덮어 설치가 안 돼요. 앱을 먼저 지우고 설치하세요. 문서는 남지만 최근 파일·즐겨찾기·설정은 사라져요.",
         "업데이트 확인은 GitHub의 최신 버전 정보만 읽어요. 문서나 개인 정보는 보내지 않아요."
       ],
-      info: [["버전", "1.2.2"], ["업데이트", "2026.11.24"], ["기기", "Android 전자칠판·태블릿·휴대폰"], ["필요 사양", "Android 10 이상"], ["파일 크기", "66MB"]],
-      news: { title: "업데이트를 저절로 확인해요", points: [
-        "앱을 켤 때 일주일에 한 번 새 버전을 확인하고, 있을 때만 알려 줘요",
-        "플로팅 툴바가 처음부터 켜져 있고, 단추가 80% 크기로 작아졌어요",
-        "툴바가 더 투명해져 뒤의 문서가 잘 보여요"
+      info: [["버전", "1.2.3"], ["업데이트", "2026.12.11"], ["기기", "Android 전자칠판·태블릿·휴대폰"], ["필요 사양", "Android 10 이상"], ["파일 크기", "66MB"]],
+      news: { title: "아래 툴바에도 실행 취소가 생겼어요", points: [
+        "아래(도구) 툴바 맨 앞에 실행 취소 단추가 생겼어요. 옵션 ▸ 하단 툴바에서 숨길 수 있어요",
+        "꾹 눌러 그린 직사각형이 12° 안으로 기울면 가로·세로로 반듯하게 맞춰요",
+        "점을 비벼 찍거나 이어 찍을 때 긁어서 지우기로 잘못 알아 필기가 지워지던 문제를 고쳤어요"
       ] }
     },
     {
@@ -300,6 +301,10 @@ window.HUB = {
 
   /* 업데이트 기록: 최신이 위. from 은 이전 버전, to 는 새 버전, isNew 는 첫 배포 */
   log: [
+    { date: "2026-12-15", app: "ytdl", from: "1.0.2", to: "1.0.3", text: "복사한 링크를 앱을 열자마자 읽어 제목·썸네일·길이 먼저 보기, 조회 중에도 형식·구간 고르기, 같은 영상 중복 조회 줄임" },
+    { date: "2026-12-11", app: "dsnote", from: "1.2.2", to: "1.2.3", text: "아래 툴바에 실행 취소, 꾹 눌러 그린 직사각형 반듯하게, 점 찍기가 긁어 지우기로 잘못 알던 문제 고침" },
+    { date: "2026-12-11", app: "dsmuse", from: "1.1.5", to: "1.1.6", text: "새 피아노 음색과 잔향, 악보 재생에서 낮은 음을 조금 여리게" },
+    { date: "2026-12-11", app: "dsmuse", from: "1.1.4", to: "1.1.5", text: "악보 읽기 뒤 바로 악보 보기, 읽은 코드가 코드 화면에, 악보 이미지 확대·축소" },
     { date: "2026-12-10", app: "dsmuse", from: "1.1.3", to: "1.1.4", text: "노래 채보 박자 어긋남 수정(정확도 92.1% → 93.3%), 코드 재생 개선, 홈에서 모델 관리" },
     { date: "2026-12-09", app: "dsmuse", from: "1.1.2", to: "1.1.3", text: "더 빠른 멜로디 모델과 작업 처리" },
     { date: "2026-12-08", app: "dsmuse", from: "1.1.1", to: "1.1.2", text: "멜로디 모델로 보컬 음표, 코드 인식 개선, 악보 읽기 고침" },
