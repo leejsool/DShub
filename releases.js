@@ -70,33 +70,33 @@ window.HUB_RELEASES = {
     },
     "ytdl": {
       "base": "1.0.3",
-      "version": "1.0.4",
-      "date": "2026-12-16",
+      "version": "1.0.5",
+      "date": "2026-12-18",
       "downloads": [
         {
           "from": "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-windows-setup.exe",
-          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.4/YTDL-1.0.4-windows-setup.exe",
-          "size": "11MB"
+          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.5/YTDL-1.0.5-windows-setup.exe",
+          "size": "26MB"
         },
         {
           "from": "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-windows-x64.zip",
-          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.4/YTDL-1.0.4-windows-x64.zip",
-          "size": "13MB"
+          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.5/YTDL-1.0.5-windows-x64.zip",
+          "size": "33MB"
         },
         {
           "from": "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-android-arm64.apk",
-          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.4/YTDL-1.0.4-android-arm64.apk",
-          "size": "81MB"
+          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.5/YTDL-1.0.5-android-arm64.apk",
+          "size": "87MB"
         }
       ],
       "info": [
         [
           "버전",
-          "1.0.4"
+          "1.0.5"
         ],
         [
           "업데이트",
-          "2026.12.16"
+          "2026.12.18"
         ],
         [
           "기기",
@@ -104,7 +104,7 @@ window.HUB_RELEASES = {
         ],
         [
           "파일 크기",
-          "11MB, APK 81MB"
+          "26MB, APK 87MB"
         ],
         [
           "값",
@@ -112,14 +112,22 @@ window.HUB_RELEASES = {
         ]
       ],
       "news": {
-        "title": "Windows와 Android에서 검색어로 유튜브 영상을 찾을 때 첫 결과가 더 빨리 표시돼요",
+        "title": "받기 전에 앱 안에서 영상을 바로 볼 수 있어요",
         "points": [
-          "검색창에 검색어를 입력하고 엔터나 돋보기를 누르면 유튜브에서 영상 목록을 바로 가져와요",
-          "결과 더 보기를 누르면 이미 받은 영상을 먼저 보여 주고, 필요할 때 다음 페이지를 요청해요",
-          "같은 검색을 연달아 요청해도 한 번만 조회해요"
+          "앱에서 바로 보기: 영상 정보 카드의 썸네일 ▶ 를 누르면 받지 않고 그 자리에서 재생해요",
+          "영화관 모드(넓은 화면): 조작 막대의 전체 화면 단추 옆 단추를 누르면 플레이어가 화면 너비만큼 커지고 화면 가운데로 옮겨져요",
+          "전체 화면에서도 조작 막대의 ⚙ 단추로 화질을 바꿀 수 있어요",
+          "진행바를 눌러 다른 곳으로 건너뛰는 시간이 약 1초에서 0.3~0.5초로 줄었어요"
         ]
       },
       "log": [
+        {
+          "date": "2026-12-18",
+          "app": "ytdl",
+          "from": "1.0.4",
+          "to": "1.0.5",
+          "text": "받기 전에 앱 안에서 영상을 바로 볼 수 있어요"
+        },
         {
           "date": "2026-12-16",
           "app": "ytdl",
