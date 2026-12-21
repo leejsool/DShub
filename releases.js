@@ -70,33 +70,33 @@ window.HUB_RELEASES = {
     },
     "ytdl": {
       "base": "1.0.3",
-      "version": "1.0.5",
-      "date": "2026-12-18",
+      "version": "1.0.6",
+      "date": "2026-12-21",
       "downloads": [
         {
           "from": "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-windows-setup.exe",
-          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.5/YTDL-1.0.5-windows-setup.exe",
+          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.6/YTDL-1.0.6-windows-setup.exe",
           "size": "26MB"
         },
         {
           "from": "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-windows-x64.zip",
-          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.5/YTDL-1.0.5-windows-x64.zip",
-          "size": "33MB"
+          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.6/YTDL-1.0.6-windows-x64.zip",
+          "size": "34MB"
         },
         {
           "from": "https://github.com/leejsool/YTDL/releases/download/v1.0.3/YTDL-1.0.3-android-arm64.apk",
-          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.5/YTDL-1.0.5-android-arm64.apk",
+          "url": "https://github.com/leejsool/YTDL/releases/download/v1.0.6/YTDL-1.0.6-android-arm64.apk",
           "size": "87MB"
         }
       ],
       "info": [
         [
           "버전",
-          "1.0.5"
+          "1.0.6"
         ],
         [
           "업데이트",
-          "2026.12.18"
+          "2026.12.21"
         ],
         [
           "기기",
@@ -112,15 +112,21 @@ window.HUB_RELEASES = {
         ]
       ],
       "news": {
-        "title": "받기 전에 앱 안에서 영상을 바로 볼 수 있어요",
+        "title": "휴대폰과 태블릿에서도 재생·다운로드 탭을 열면 조회 엔진을 미리 준비해요",
         "points": [
-          "앱에서 바로 보기: 영상 정보 카드의 썸네일 ▶ 를 누르면 받지 않고 그 자리에서 재생해요",
-          "영화관 모드(넓은 화면): 조작 막대의 전체 화면 단추 옆 단추를 누르면 플레이어가 화면 너비만큼 커지고 화면 가운데로 옮겨져요",
-          "전체 화면에서도 조작 막대의 ⚙ 단추로 화질을 바꿀 수 있어요",
-          "진행바를 눌러 다른 곳으로 건너뛰는 시간이 약 1초에서 0.3~0.5초로 줄었어요"
+          "빠른 조회가 지원되지 않는 영상은 기존 방법으로 다시 조회해요",
+          "재생 탭에서 즐겨찾기, 나중에 볼 영상, 재생목록, 최근 재생, 추천, 채널, 구독, 댓글을 이용할 수 있어요",
+          "마지막으로 사용한 탭을 기억해요"
         ]
       },
       "log": [
+        {
+          "date": "2026-12-21",
+          "app": "ytdl",
+          "from": "1.0.5",
+          "to": "1.0.6",
+          "text": "휴대폰과 태블릿에서도 재생·다운로드 탭을 열면 조회 엔진을 미리 준비해요"
+        },
         {
           "date": "2026-12-18",
           "app": "ytdl",
