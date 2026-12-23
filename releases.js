@@ -8,33 +8,33 @@ window.HUB_RELEASES = {
   "apps": {
     "dsmuse": {
       "base": "1.1.6",
-      "version": "1.1.7",
-      "date": "2026-12-16",
+      "version": "1.1.8",
+      "date": "2026-12-23",
       "downloads": [
         {
           "from": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.6/DSmuse-1.1.6-windows-setup.exe",
-          "url": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.7/DSmuse-1.1.7-windows-setup.exe",
+          "url": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.8/DSmuse-1.1.8-windows-setup.exe",
           "size": "88MB"
         },
         {
           "from": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.6/DSmuse-1.1.6-android-arm64.apk",
-          "url": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.7/DSmuse-1.1.7-android-arm64.apk",
+          "url": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.8/DSmuse-1.1.8-android-arm64.apk",
           "size": "137MB"
         },
         {
           "from": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.6/DSmuse-1.1.6-android-arm.apk",
-          "url": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.7/DSmuse-1.1.7-android-arm.apk",
+          "url": "https://github.com/leejsool/DSmuse-releases/releases/download/v1.1.8/DSmuse-1.1.8-android-arm.apk",
           "size": "124MB"
         }
       ],
       "info": [
         [
           "버전",
-          "1.1.7"
+          "1.1.8"
         ],
         [
           "업데이트",
-          "2026.12.16"
+          "2026.12.23"
         ],
         [
           "기기",
@@ -50,15 +50,22 @@ window.HUB_RELEASES = {
         ]
       ],
       "news": {
-        "title": "앱 이름이 GCDS muse로 바뀌었고, PC에서 음원을 훨씬 깨끗하게 나누는 고품질 분리를 쓸 수 있어요",
+        "title": "프로젝트 화면이 다음에 할 일을 알려 주고, 피아노 채보에서 잘못 들어가던 음이 크게 줄었어요",
         "points": [
-          "앱 이름: DSmuse에서 GCDS muse로 바꿨어요",
-          "고품질 음원 분리 (Windows): 음원 분리가 새 고품질 모델로 보컬·드럼·베이스·기타·피아노·그 밖의 악기를 나눠요",
-          "Windows 프로젝트 화면: 음원을 나눈 뒤에는 악기별 채보가 맨 앞에 와요",
-          "고품질 보컬, 고품질 기타 다듬기를 없앴어요"
+          "추천 버튼: 다음에 누를 버튼을 테두리 빛과 \"추천\" 표시로 알려 줘요",
+          "채보 버튼 하나로: 따로 있던 악기별 채보와 다성 채보를 채보 버튼으로 합쳤어요",
+          "피아노 채보 정확도: 낮은 화음 위에 엉뚱하게 붙던 아주 높은 음, 다른 악기에서 새어 들어온 음, 아주 짧은 음, 모델이 확신하지 못한 음을 걸러 내요",
+          "악보 다시 만들기: 악기 하나만 다시 채보했을 때 다른 악기에서 고쳐 둔 악보까지 지워지던 문제를 고쳤어요"
         ]
       },
       "log": [
+        {
+          "date": "2026-12-23",
+          "app": "dsmuse",
+          "from": "1.1.7",
+          "to": "1.1.8",
+          "text": "프로젝트 화면이 다음에 할 일을 알려 주고, 피아노 채보에서 잘못 들어가던 음이 크게 줄었어요"
+        },
         {
           "date": "2026-12-16",
           "app": "dsmuse",
